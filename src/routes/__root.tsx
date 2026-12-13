@@ -81,13 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sevgi & Dayyan | Our Wedding" },
-      { name: "description", content: "Two cultures. Two celebrations. One love. March 2027." },
+      { title: "Dayyan & Sevgi | Our Wedding" },
+      { name: "description", content: "Dayyan & Sevgi’s wedding in Norwich · 21 March 2027." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Sevgi & Dayyan | Our Wedding" },
+      { property: "og:title", content: "Dayyan & Sevgi | Our Wedding" },
       {
         property: "og:description",
-        content: "Two cultures. Two celebrations. One love. March 2027.",
+        content: "Dayyan & Sevgi’s wedding in Norwich · 21 March 2027.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

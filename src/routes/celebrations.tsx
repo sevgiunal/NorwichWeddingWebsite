@@ -5,8 +5,8 @@ import { metadata } from "@/lib/wedding";
 export const Route = createFileRoute("/celebrations")({
   head: () =>
     metadata(
-      "Our Celebrations",
-      "Two special celebrations: a Turkish henna night in Newcastle and a walima reception in Norwich.",
+      "Wedding Details",
+      "Details for Dayyan and Sevgi’s wedding reception at Dunston Hall in Norwich.",
     ),
   component: Page,
 });

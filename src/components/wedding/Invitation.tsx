@@ -34,7 +34,7 @@ export function Invitation({ onOpened }: { onOpened: () => void }) {
           ❧
         </span>
         <span className="seal-initials">
-          S <i>&</i> D
+          D <i>&</i> S
         </span>
         <span className="seal-ornament lower" aria-hidden="true">
           ❧

@@ -1,19 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Shell } from "@/components/wedding/Shell";
-import { RsvpForm } from "@/components/wedding/RsvpForm";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { metadata } from "@/lib/wedding";
 export const Route = createFileRoute("/rsvp")({
+  beforeLoad: () => {
+    throw redirect({ to: "/", hash: "rsvp" });
+  },
   head: () =>
     metadata(
       "Kindly RSVP",
-      "Reply privately to Sevgi and Dayyan for Newcastle, Norwich or both celebrations.",
+      "Kindly reply to Dayyan and Sevgi for their Norwich wedding on Sunday 21 March 2027.",
     ),
   component: Page,
 });
-function Page() {
-  return (
-    <Shell>
-      <RsvpForm />
-    </Shell>
-  );
-}
+function Page() { return null; }

@@ -10,22 +10,20 @@ async function hash(token: string) {
 export const saveRsvp = createServerFn({ method: "POST" })
   .inputValidator((v: unknown) => rsvpSchema.parse(v))
   .handler(async ({ data }) => {
-    // A high-entropy edit capability authorizes only the matching household; email alone never grants access.
+    // A high-entropy edit capability authorizes access to the matching household.
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const edit_hash = await hash(data.token);
     const { token: _, ...fields } = data;
     const { data: existing, error: readError } = await supabaseAdmin
       .from("rsvps")
-      .select("id,edit_hash")
-      .eq("email", fields.email)
+      .select("id,email")
+      .eq("edit_hash", edit_hash)
       .maybeSingle();
     if (readError) throw new Error("Your response could not be saved. Please try again.");
-    if (existing && existing.edit_hash !== edit_hash)
-      throw new Error(
-        "A response already exists for this email. Please use the original device or your private update code.",
-      );
     const values = {
       ...fields,
+      // Keep the existing required DB column populated without collecting an email address.
+      email: existing?.email ?? `${edit_hash}@no-email.invalid`,
       edit_hash,
       status: fields.attendance === "declined" ? "declined" : "pending",
       updated_at: new Date().toISOString(),
@@ -36,7 +34,7 @@ export const saveRsvp = createServerFn({ method: "POST" })
     if (result.error)
       throw new Error(
         result.error.code === "23505"
-          ? "A response already exists for this email. Use your private update code."
+          ? "This response already exists. Please use your private update code."
           : "Your response could not be saved. Please try again.",
       );
     return { saved: true };
@@ -44,13 +42,7 @@ export const saveRsvp = createServerFn({ method: "POST" })
 export const readRsvp = createServerFn({ method: "POST" })
   .inputValidator((v: unknown) =>
     z
-      .object({
-        email: z
-          .string()
-          .email()
-          .transform((v) => v.toLowerCase().trim()),
-        token: z.string().min(32).max(100),
-      })
+      .object({ token: z.string().min(32).max(100) })
       .parse(v),
   )
   .handler(async ({ data }) => {
@@ -58,11 +50,10 @@ export const readRsvp = createServerFn({ method: "POST" })
     const { data: row, error } = await supabaseAdmin
       .from("rsvps")
       .select(
-        "full_name,email,attendance,newcastle_guests,norwich_guests,dietary,allergies,message",
+        "full_name,attendance,newcastle_guests,norwich_guests,dietary,allergies,message",
       )
-      .eq("email", data.email)
       .eq("edit_hash", await hash(data.token))
       .maybeSingle();
-    if (error || !row) throw new Error("No response matches this email and update code.");
+    if (error || !row) throw new Error("No response matches this private update code.");
     return row;
   });

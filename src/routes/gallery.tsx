@@ -5,8 +5,8 @@ import { metadata } from "@/lib/wedding";
 export const Route = createFileRoute("/gallery")({
   head: () =>
     metadata(
-      "Our Photographs",
-      "Memories of Sevgi and Dayyan, their families and their wedding celebrations.",
+      "Share Your Photos",
+      "Upload your wedding reception photos for Dayyan and Sevgi to review.",
     ),
   component: Page,
 });

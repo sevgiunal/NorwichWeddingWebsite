@@ -5,15 +5,15 @@ import { metadata } from "@/lib/wedding";
 export const Route = createFileRoute("/norwich")({
   head: () =>
     metadata(
-      "Norwich · Our Walima Celebration",
-      "Celebrate with Sevgi and Dayyan at Dunston Hall in Norwich on Sunday 21 March 2027.",
+      "Our Wedding in Norwich",
+      "Join Dayyan and Sevgi for their wedding reception at Dunston Hall in Norwich on Sunday 21 March 2027.",
     ),
   component: Page,
 });
 function Page() {
   return (
     <Shell>
-      <EventPage event="norwich" />
+      <EventPage />
     </Shell>
   );
 }

@@ -4,8 +4,9 @@ import { saveRsvp, readRsvp } from "@/lib/rsvp.functions";
 import { Button } from "@/components/ui/button";
 import { Check, ArrowRight, Heart, Copy } from "lucide-react";
 import { Ornament } from "./Shell";
+import { createSecureToken } from "@/lib/utils";
 export function RsvpForm() {
-  const [attendance, setAttendance] = useState("both");
+  const [attendance, setAttendance] = useState("norwich");
   const [token, setToken] = useState("");
   const [success, setSuccess] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -15,9 +16,7 @@ export function RsvpForm() {
   const save = useServerFn(saveRsvp);
   const read = useServerFn(readRsvp);
   useEffect(() => {
-    setToken(
-      localStorage.getItem("wedding-update-code") || crypto.randomUUID() + crypto.randomUUID(),
-    );
+    setToken(localStorage.getItem("wedding-update-code") || createSecureToken());
   }, []);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -28,14 +27,9 @@ export function RsvpForm() {
       await save({
         data: {
           full_name: String(f.get("full_name")),
-          email: String(f.get("email")),
-          attendance: attendance as "both" | "newcastle" | "norwich" | "declined",
-          newcastle_guests:
-            attendance === "newcastle" || attendance === "both"
-              ? Number(f.get("newcastle_guests"))
-              : 0,
-          norwich_guests:
-            attendance === "norwich" || attendance === "both" ? Number(f.get("norwich_guests")) : 0,
+          attendance: attendance as "norwich" | "declined",
+          newcastle_guests: 0,
+          norwich_guests: attendance === "norwich" ? Number(f.get("norwich_guests")) : 0,
           dietary: Array.isArray(defaults["dietary"]) ? defaults["dietary"].map(String) : [],
           allergies: String(defaults["allergies"] || ""),
           message: String(defaults["message"] || ""),
@@ -52,20 +46,20 @@ export function RsvpForm() {
   }
   if (success)
     return (
-      <section className="rsvp-page confirmation">
+      <section id="rsvp" className="rsvp-page confirmation">
         <Heart size={35} />
         <p className="eyebrow">WITH ALL OUR LOVE</p>
         <h1>
           {attendance === "declined"
             ? "Thank you for letting us know"
-            : "Thank you for being part of our celebrations"}
+            : "We can’t wait to celebrate with you"}
         </h1>
         <Ornament />
         <p>
           Your response has been received.
           {attendance !== "declined" && " We cannot wait to celebrate with you."}
         </p>
-        <div className="script-signature">Sevgi & Dayyan</div>
+        <div className="script-signature">Dayyan & Sevgi</div>
         <div className="update-code">
           <label>YOUR PRIVATE UPDATE CODE</label>
           <input readOnly value={token} aria-label="Your private update code" />
@@ -81,12 +75,12 @@ export function RsvpForm() {
       </section>
     );
   return (
-    <section className="rsvp-page">
+    <section id="rsvp" className="rsvp-page">
       <div className="section-heading">
         <p className="eyebrow">WE WOULD LOVE TO CELEBRATE WITH YOU</p>
         <h1>Kindly RSVP</h1>
         <Ornament />
-        <p>Newcastle, Norwich, or both. Let us know where we’ll see you.</p>
+        <p>Please let us know if you’ll join us in Norwich on Sunday 21 March 2027.</p>
       </div>
       <Button
         variant="link"
@@ -107,9 +101,9 @@ export function RsvpForm() {
             const f = new FormData(e.currentTarget);
             const t = String(f.get("code"));
             try {
-              const row = await read({ data: { email: String(f.get("email")), token: t } });
+              const row = await read({ data: { token: t } });
               setDefaults(row);
-              setAttendance(row.attendance);
+              setAttendance(row.attendance === "declined" ? "declined" : "norwich");
               setToken(t);
               setUpdating(false);
             } catch (err) {
@@ -120,10 +114,6 @@ export function RsvpForm() {
           }}
         >
           <label>
-            Email address
-            <input name="email" type="email" required />
-          </label>
-          <label>
             Private update code
             <input name="code" required minLength={32} defaultValue={token} />
           </label>
@@ -131,7 +121,7 @@ export function RsvpForm() {
         </form>
       )}
       {!updating && (
-        <form className="rsvp-form" onSubmit={submit} key={String(defaults["email"] || "new")}>
+        <form className="rsvp-form" onSubmit={submit} key={String(defaults["full_name"] || "new")}>
           <div className="form-row">
             <label>
               Full name{" "}
@@ -145,25 +135,12 @@ export function RsvpForm() {
                 placeholder="Your full name"
               />
             </label>
-            <label>
-              Email address{" "}
-              <input
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                defaultValue={String(defaults["email"] || "")}
-                placeholder="Your email address"
-              />
-            </label>
           </div>
           <fieldset>
-            <legend>Which celebrations will you attend?</legend>
+            <legend>Will you join us for our wedding?</legend>
             <div className="attendance-options">
               {[
-                ["newcastle", "Newcastle only", "18 March 2027"],
-                ["norwich", "Norwich only", "21 March 2027"],
-                ["both", "Both celebrations", "18 & 21 March 2027"],
+                ["norwich", "Joyfully accepts", "Norwich · 21 March 2027"],
                 ["declined", "Sadly, cannot attend", "Sending our love"],
               ].map(([value, label, detail]) => (
                 <label
@@ -177,7 +154,7 @@ export function RsvpForm() {
                     name="attendance"
                     value={value}
                     checked={attendance === value}
-                    onChange={() => setAttendance(value ?? "both")}
+                    onChange={() => setAttendance(value ?? "norwich")}
                   />
                   <span>
                     <strong>{label}</strong>
@@ -189,20 +166,7 @@ export function RsvpForm() {
             </div>
           </fieldset>
           <div className="form-row">
-            {(attendance === "newcastle" || attendance === "both") && (
-              <label>
-                Guests at Newcastle
-                <input
-                  name="newcastle_guests"
-                  type="number"
-                  required
-                  min={1}
-                  max={100}
-                  defaultValue={Number(defaults["newcastle_guests"] || 1)}
-                />
-              </label>
-            )}
-            {(attendance === "norwich" || attendance === "both") && (
+            {attendance === "norwich" && (
               <label>
                 Guests at Norwich
                 <input
@@ -220,7 +184,7 @@ export function RsvpForm() {
             {busy ? "Saving your response…" : "Send your RSVP"}
             <ArrowRight />
           </Button>
-          <p className="fine-print">Your response is shared privately with Sevgi & Dayyan.</p>
+          <p className="fine-print">Your response is shared privately with Dayyan & Sevgi.</p>
         </form>
       )}
       {error && (

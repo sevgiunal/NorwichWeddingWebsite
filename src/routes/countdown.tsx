@@ -6,7 +6,7 @@ export const Route = createFileRoute("/countdown")({
   head: () =>
     metadata(
       "Counting the Moments",
-      "Live countdowns to our Newcastle and Norwich wedding dates in March 2027.",
+      "Count down to Dayyan and Sevgi’s wedding in Norwich on Sunday 21 March 2027.",
     ),
   component: Page,
 });

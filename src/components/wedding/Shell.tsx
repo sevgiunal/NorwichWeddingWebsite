@@ -17,21 +17,20 @@ export function Shell({ children }: { children: ReactNode }) {
     <>
       <header className="site-header">
         <Link className="nav-monogram" to="/">
-          S <i>&</i> D
+          D <i>&</i> S
         </Link>
         <nav
           className={menu ? "navigation open" : "navigation"}
           aria-label="Main navigation"
           onClick={() => setMenu(false)}
         >
-          <Link to="/celebrations">Our Celebrations</Link>
-          <Link to="/newcastle">Newcastle</Link>
-          <Link to="/norwich">Norwich</Link>
+          <a href="/#wedding-details">Wedding details</a>
+          <Link to="/gallery">Share your photos</Link>
           <Link to="/countdown">Countdown</Link>
           <Button asChild variant="outline">
-            <Link to="/rsvp">
+            <a href="/#rsvp">
               RSVP <Heart size={13} />
-            </Link>
+            </a>
           </Button>
         </nav>
         <Button
@@ -46,11 +45,11 @@ export function Shell({ children }: { children: ReactNode }) {
       </header>
       <main>{children}</main>
       <footer className="site-footer">
-        <div className="footer-names">Sevgi & Dayyan</div>
-        <p>Two cultures. Two celebrations. One love.</p>
-        <div className="footer-dates">18 & 21 MARCH 2027 · UNITED KINGDOM</div>
+        <div className="footer-names">Dayyan & Sevgi</div>
+        <p>With love, Dayyan & Sevgi</p>
+        <div className="footer-dates">21 MARCH 2027 · NORWICH</div>
         <Ornament />
-        <Link to="/gallery">Our photographs</Link>
+        <Link to="/gallery">Share your photos</Link>
         <span> · </span>
         <Link to="/admin">For the couple</Link>
       </footer>

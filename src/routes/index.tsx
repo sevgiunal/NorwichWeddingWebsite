@@ -1,18 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
-import { ArrowUpRight, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import stationery from "@/assets/wedding-stationery.jpg";
 import { Invitation } from "@/components/wedding/Invitation";
 import { Shell, Ornament } from "@/components/wedding/Shell";
 import { CelebrationCards } from "@/components/wedding/Celebrations";
 import { Countdowns } from "@/components/wedding/Countdown";
+import { RsvpForm } from "@/components/wedding/RsvpForm";
 import { metadata } from "@/lib/wedding";
 export const Route = createFileRoute("/")({
   head: () =>
     metadata(
       "Our Wedding",
-      "Celebrate the marriage of Sevgi Unal and Dayyan Mirza in Newcastle and Norwich, 18 and 21 March 2027.",
+      "Join Dayyan and Sevgi for their wedding reception in Norwich on Sunday 21 March 2027.",
     ),
   component: Index,
 });
@@ -25,50 +25,32 @@ function Index() {
       <div inert={!opened} aria-hidden={!opened}>
         <Shell>
           <section className="welcome">
-            <img
-              className="welcome-background"
-              src={stationery}
-              alt=""
-              width="1536"
-              height="1024"
-            />
             <div className="welcome-content">
               <p className="eyebrow">TOGETHER WITH OUR FAMILIES</p>
               <h1>
-                Sevgi <span>&</span> Dayyan
+                Dayyan <span>&</span> Sevgi
               </h1>
-              <Ornament />
-              <p className="welcome-subtitle">A celebration of love, family and two cultures.</p>
               <p className="welcome-introduction">
-                Together with our families, we invite you to celebrate our marriage through two
-                special occasions. We are bringing together our Turkish and Pakistani traditions,
-                and it would mean so much to have you celebrate with us.
+                invite to join us for our wedding reception/ walima in
+                Norwich. It would mean so much to share this special day with you.
               </p>
               <div className="welcome-dates">
-                <span>18 MARCH 2027 · NEWCASTLE</span>
-                <span className="date-flower">✧</span>
-                <span>21 MARCH 2027 · NORWICH</span>
+                <span>SUNDAY · 21 MARCH 2027 · NORWICH</span>
               </div>
               <div className="welcome-actions">
                 <Button asChild variant="outline">
-                  <Link to="/newcastle">
-                    Explore Newcastle <ArrowUpRight />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline">
-                  <Link to="/norwich">
-                    Explore Norwich <ArrowUpRight />
-                  </Link>
+                  <a href="#wedding-details">Wedding details</a>
                 </Button>
               </div>
               <Button asChild variant="link">
-                <Link to="/rsvp">
+                <a href="#rsvp">
                   Kindly RSVP <Heart size={14} />
-                </Link>
+                </a>
               </Button>
             </div>
           </section>
           <CelebrationCards />
+          <RsvpForm />
           <Countdowns />
         </Shell>
       </div>

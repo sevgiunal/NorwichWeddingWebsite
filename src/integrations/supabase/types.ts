@@ -35,6 +35,39 @@ export type Database = {
         }
         Relationships: []
       }
+      photo_submissions: {
+        Row: {
+          approved_path: string | null
+          caption: string
+          created_at: string
+          display_name: string
+          id: string
+          object_path: string
+          status: string
+          upload_token_hash: string | null
+        }
+        Insert: {
+          approved_path?: string | null
+          caption?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          object_path: string
+          status?: string
+          upload_token_hash?: string | null
+        }
+        Update: {
+          approved_path?: string | null
+          caption?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          object_path?: string
+          status?: string
+          upload_token_hash?: string | null
+        }
+        Relationships: []
+      }
       rsvps: {
         Row: {
           allergies: string
