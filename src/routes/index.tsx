@@ -31,7 +31,7 @@ function Index() {
                 Dayyan <span>&</span> Sevgi
               </h1>
               <p className="welcome-introduction">
-                invite to join us for our wedding reception/ walima in
+                invite you to join us for our wedding reception/ walima in
                 Norwich. It would mean so much to share this special day with you.
               </p>
               <div className="welcome-dates">

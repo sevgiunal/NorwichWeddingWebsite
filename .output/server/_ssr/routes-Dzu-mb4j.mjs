@@ -326,7 +326,7 @@ function Index() {
 						] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "welcome-introduction",
-							children: "invite to join us for our wedding reception/ walima in Norwich. It would mean so much to share this special day with you."
+							children: "invite you to join us for our wedding reception/ walima in Norwich. It would mean so much to share this special day with you."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "welcome-dates",
