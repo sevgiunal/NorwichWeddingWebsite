@@ -360,6 +360,11 @@ a:focus-visible {
   letter-spacing: 3px;
   color: var(--secondary);
 }
+.date-band .date-family-list {
+  margin: 24px auto 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border);
+}
 .welcome-content {
   position: relative;
   width: min(640px, 74%);
@@ -562,6 +567,49 @@ a:focus-visible {
   max-width: 850px;
   border-top: 1px solid var(--border);
   padding-top: 25px;
+}
+.dress-code-feature {
+  margin-bottom: 20px;
+}
+.dress-code-copy .eyebrow {
+  margin-bottom: 8px;
+}
+.dress-code-copy > p:last-child {
+  font-family: var(--font-serif);
+  font-size: 24px;
+}
+.dress-code-illustration img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  object-position: center 72%;
+  mix-blend-mode: multiply;
+}
+.parking-feature {
+  max-width: 1120px;
+  margin: 0 auto 60px;
+  padding: 30px clamp(20px, 5vw, 60px);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 32px;
+  background: var(--muted);
+}
+.parking-copy h2 {
+  margin-bottom: 12px;
+  font-size: 42px;
+}
+.parking-copy > p:last-child {
+  max-width: 440px;
+  margin-bottom: 0;
+  color: var(--secondary);
+  line-height: 1.8;
+}
+.parking-illustration img {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 .wedding-info {
   max-width: 760px;
@@ -1317,6 +1365,13 @@ td select {
   .editorial-story,
   .venue-feature {
     gap: 38px;
+  }
+  .parking-feature {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .parking-illustration img {
+    height: 220px;
   }
   .welcome-introduction {
     font-size: 11px;

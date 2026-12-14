@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import lace from "@/assets/embroidered-lace.jpg";
+import lace from "@/assets/greenbackground.jpeg";
 import { Button } from "@/components/ui/button";
 export function Invitation({ onOpened }: { onOpened: () => void }) {
   const [opening, setOpening] = useState(false);

@@ -2,10 +2,13 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { events } from "@/lib/wedding";
 import dunstonHall from "@/assets/dunstonhall.jpg";
+import initialPicture from "@/assets/initial pic.png";
 import horse from "@/assets/horse.jpg";
+import dresscode from "@/assets/dresscode.png";
+import parking from "@/assets/parking.jpg";
 import { Ornament } from "./Shell";
 
-export const eventImages = { norwich: dunstonHall };
+export const eventImages = { norwich: initialPicture };
 
 function ArabicInvitationText({ event }: { event: (typeof events)["norwich"] }) {
   return (
@@ -19,6 +22,36 @@ function ArabicInvitationText({ event }: { event: (typeof events)["norwich"] }) 
         <p className="invitation-blessing">{event.blessing}</p>
       </div>
     </>
+  );
+}
+
+function ParkingDetails({ event }: { event: (typeof events)["norwich"] }) {
+  return (
+    <section className="parking-feature" aria-labelledby="parking-heading">
+      <div className="parking-copy">
+        <p className="eyebrow">GETTING HERE</p>
+        <h2 id="parking-heading">Parking</h2>
+        <p>{event.parkingDirections}</p>
+      </div>
+      <div className="parking-illustration">
+        <img src={parking} alt="Watercolour illustration of a green vintage car" width="1200" height="675" />
+      </div>
+    </section>
+  );
+}
+
+function DressCodeDetails() {
+  return (
+    <section className="parking-feature dress-code-feature" aria-labelledby="dress-code-heading">
+      <div className="parking-copy dress-code-copy">
+        <p className="eyebrow">ATTIRE</p>
+        <h2 id="dress-code-heading">Dress code</h2>
+        <p>Formal</p>
+      </div>
+      <div className="dress-code-illustration">
+        <img className="dress-code-image" src={dresscode} alt="Illustration of an elegant formal table setting" width="1152" height="2048" />
+      </div>
+    </section>
   );
 }
 
@@ -57,9 +90,8 @@ export function CelebrationCards() {
           <img src={dunstonHall} alt="Dunston Hall in Norwich" width="836" height="607" />
         </div>
       </div>
-      <div className="rsvp-family-list">
-        <ul>{event.rsvpFamilies.map((name) => <li key={name}>{name}</li>)}</ul>
-      </div>
+      <ParkingDetails event={event} />
+      <DressCodeDetails />
     </section>
   );
 }
@@ -69,7 +101,7 @@ export function EventPage() {
   return (
     <>
       <section className="event-cover">
-        <img src={eventImages.norwich} alt="Dunston Hall in Norwich" width="1200" height="800" />
+        <img src={eventImages.norwich} alt="Floral wedding invitation with a countryside scene" width="1152" height="2048" />
         <div className="event-cover-text">
           <p className="eyebrow">NORWICH · {event.date}</p>
           <h1>{event.title}</h1>
@@ -94,6 +126,8 @@ export function EventPage() {
         <p className="invitation-blessing invitation-closing-prayer">{event.closingPrayer}</p>
         <Button asChild variant="outline"><a href="https://www.dunstonhallhotel.co.uk/" target="_blank" rel="noreferrer">Visit Dunston Hall <ArrowUpRight /></a></Button>
       </section>
+      <ParkingDetails event={event} />
+      <DressCodeDetails />
     </>
   );
 }

@@ -30,6 +30,8 @@ export const events = {
     venue: "Dunston Hall",
     address: "Ipswich Road, Norwich, Norfolk",
     time: "2:00 pm",
+    parkingDirections:
+      "Events car park at the rear of the Garden Centre and Bistro car park, following a lit gravel path to The Hall and The Stables.",
   },
 };
 export type EventKey = keyof typeof events;
