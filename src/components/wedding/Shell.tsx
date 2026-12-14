@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Leaf, Heart } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Menu, X, Leaf, Heart, Music2, Pause } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
+import piano from "@/assets/piano.mp3";
 export function Ornament() {
   return (
     <div className="ornament" aria-hidden="true">
@@ -9,6 +10,40 @@ export function Ornament() {
       <Leaf size={21} />
       <span />
     </div>
+  );
+}
+function MusicControl() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  async function toggleMusic() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      try {
+        await audio.play();
+      } catch {
+        setPlaying(false);
+      }
+    } else {
+      audio.pause();
+    }
+  }
+
+  return (
+    <>
+      <audio ref={audioRef} src={piano} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <button
+        className="music-control"
+        type="button"
+        onClick={toggleMusic}
+        aria-label={playing ? "Pause wedding music" : "Play wedding music"}
+        aria-pressed={playing}
+      >
+        {playing ? <Pause size={15} /> : <Music2 size={15} />}
+        <span>{playing ? "Pause music" : "Play music"}</span>
+      </button>
+    </>
   );
 }
 export function Shell({ children }: { children: ReactNode }) {
@@ -53,6 +88,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <span> · </span>
         <Link to="/admin">For the couple</Link>
       </footer>
+      <MusicControl />
     </>
   );
 }

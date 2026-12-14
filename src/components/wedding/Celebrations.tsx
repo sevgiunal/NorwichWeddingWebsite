@@ -2,13 +2,13 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { events } from "@/lib/wedding";
 import dunstonHall from "@/assets/dunstonhall.jpg";
-import initialPicture from "@/assets/initial pic.png";
+import walimaTable from "@/assets/walima-table.jpg";
 import horse from "@/assets/horse.jpg";
 import dresscode from "@/assets/dresscode.png";
 import parking from "@/assets/parking.jpg";
 import { Ornament } from "./Shell";
 
-export const eventImages = { norwich: initialPicture };
+export const eventImages = { norwich: walimaTable };
 
 function ArabicInvitationText({ event }: { event: (typeof events)["norwich"] }) {
   return (
@@ -101,7 +101,7 @@ export function EventPage() {
   return (
     <>
       <section className="event-cover">
-        <img src={eventImages.norwich} alt="Floral wedding invitation with a countryside scene" width="1152" height="2048" />
+        <img src={eventImages.norwich} alt="An elegant Walima table decorated with flowers and candles" width="1200" height="800" />
         <div className="event-cover-text">
           <p className="eyebrow">NORWICH · {event.date}</p>
           <h1>{event.title}</h1>

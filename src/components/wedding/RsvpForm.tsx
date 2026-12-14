@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Check, ArrowRight, Heart, Copy } from "lucide-react";
 import { Ornament } from "./Shell";
 import { createSecureToken } from "@/lib/utils";
+import { events } from "@/lib/wedding";
 export function RsvpForm() {
   const [attendance, setAttendance] = useState("norwich");
   const [token, setToken] = useState("");
@@ -79,6 +80,9 @@ export function RsvpForm() {
       <div className="section-heading">
         <p className="eyebrow">WE WOULD LOVE TO CELEBRATE WITH YOU</p>
         <h1>Kindly RSVP</h1>
+        <ul className="rsvp-family-names">
+          {events.norwich.rsvpFamilies.map((name) => <li key={name}>{name}</li>)}
+        </ul>
         <Ornament />
         <p>Please let us know if you’ll join us in Norwich on Sunday 21 March 2027.</p>
       </div>

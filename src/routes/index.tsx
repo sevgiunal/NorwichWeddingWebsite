@@ -8,7 +8,7 @@ import { CelebrationCards } from "@/components/wedding/Celebrations";
 import { Countdowns } from "@/components/wedding/Countdown";
 import { RsvpForm } from "@/components/wedding/RsvpForm";
 import { events, metadata } from "@/lib/wedding";
-import initialPicture from "@/assets/initial pic.png";
+import walimaTable from "@/assets/walima-table.jpg";
 export const Route = createFileRoute("/")({
   head: () =>
     metadata(
@@ -29,7 +29,7 @@ function Index() {
           <section
             className="welcome editorial-hero"
             style={{
-              backgroundImage: `linear-gradient(90deg, rgb(24 37 29 / 72%), rgb(24 37 29 / 42%)), url(${initialPicture})`,
+              backgroundImage: `linear-gradient(90deg, rgb(24 37 29 / 72%), rgb(24 37 29 / 42%)), url(${walimaTable})`,
             }}
           >
             <div className="welcome-content">
@@ -62,9 +62,6 @@ function Index() {
           <section className="date-band" aria-label="Wedding date and location">
             <p>{event.date}</p>
             <span>DUNSTON HALL · NORWICH</span>
-            <div className="rsvp-family-list date-family-list">
-              <ul>{event.rsvpFamilies.map((name) => <li key={name}>{name}</li>)}</ul>
-            </div>
           </section>
           <CelebrationCards />
           <RsvpForm />
