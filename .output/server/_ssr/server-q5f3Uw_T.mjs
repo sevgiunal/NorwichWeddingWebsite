@@ -7,7 +7,7 @@ import { a as mergeHeaders, c as toCrossJSONStream, d as createSerializationAdap
 import { t as fromJSON } from "../_libs/seroval.mjs";
 import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
 import { a as TSS_SERVER_FUNCTION, c as createNullProtoObject, d as getStartContext, f as getStartOptions, i as TSS_FORMDATA_CONTEXT, m as safeObjectMerge, n as MAX_FRAME_PAYLOAD_SIZE, o as X_TSS_RAW_RESPONSE, p as runWithStartContext, r as TSS_CONTENT_TYPE_FRAMED_VERSIONED, s as X_TSS_SERIALIZED, t as MAX_FRAMED_STREAMS, u as flattenMiddlewares } from "./createServerFn-DDDJMFWM.mjs";
-import { t as getServerFnById } from "../__23tanstack-start-server-fn-resolver-CMxwqD1q.mjs";
+import { t as getServerFnById } from "../__23tanstack-start-server-fn-resolver-C-qSL60C.mjs";
 import { t as createCsrfMiddleware } from "./createCsrfMiddleware-B2To0gPJ.mjs";
 import processModule from "node:process";
 import { AsyncLocalStorage } from "node:async_hooks";
@@ -102,7 +102,7 @@ var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-D6yBF_BX.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-Cr3XAn1K.mjs");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -1188,7 +1188,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-B8df-sM0.mjs"),
+		import("./router-CD15SkvA.mjs"),
 		import("./start-BTbaMzqi.mjs"),
 		import("./empty-plugin-adapters-D9UWiqvJ.mjs")
 	]);

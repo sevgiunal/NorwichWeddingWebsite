@@ -2,12 +2,12 @@ import { n as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { Vt as redirect, _ as createFileRoute, b as useRouter, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, v as createRootRouteWithContext, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as require_jsx_runtime, t as QueryClientProvider } from "../_libs/react+tanstack__react-query.mjs";
-import { n as metadata } from "./wedding-BC9II2gb.mjs";
+import { n as metadata } from "./wedding-PqIDReQs.mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-B8df-sM0.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-CD15SkvA.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles-BoPjTknb.css";
+var styles_default = "/assets/styles-D0iBgu3o.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -188,7 +188,7 @@ function RootComponent() {
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
 	});
 }
-var $$splitComponentImporter$7 = () => import("./routes-Dzu-mb4j.mjs");
+var $$splitComponentImporter$7 = () => import("./routes-CsQlfvWp.mjs");
 var Route$8 = createFileRoute("/")({
 	head: () => metadata("Our Wedding", "Join Dayyan and Sevgi for their wedding reception in Norwich on Sunday 21 March 2027."),
 	component: lazyRouteComponent($$splitComponentImporter$7, "component")
@@ -204,17 +204,17 @@ var Route$7 = createFileRoute("/admin")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$6, "component")
 });
-var $$splitComponentImporter$5 = () => import("./celebrations-BF4VbxsJ.mjs");
+var $$splitComponentImporter$5 = () => import("./celebrations-D9aSmrfj.mjs");
 var Route$6 = createFileRoute("/celebrations")({
 	head: () => metadata("Wedding Details", "Details for Dayyan and Sevgi’s wedding reception at Dunston Hall in Norwich."),
 	component: lazyRouteComponent($$splitComponentImporter$5, "component")
 });
-var $$splitComponentImporter$4 = () => import("./countdown-DsqYmk0S.mjs");
+var $$splitComponentImporter$4 = () => import("./countdown-B45b2Qtw.mjs");
 var Route$5 = createFileRoute("/countdown")({
 	head: () => metadata("Counting the Moments", "Count down to Dayyan and Sevgi’s wedding in Norwich on Sunday 21 March 2027."),
 	component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
-var $$splitComponentImporter$3 = () => import("./gallery-B8eIJoS1.mjs");
+var $$splitComponentImporter$3 = () => import("./gallery-CbJZB7XN.mjs");
 var Route$4 = createFileRoute("/gallery")({
 	head: () => metadata("Share Your Photos", "Upload your wedding reception photos for Dayyan and Sevgi to review."),
 	component: lazyRouteComponent($$splitComponentImporter$3, "component")
@@ -222,7 +222,7 @@ var Route$4 = createFileRoute("/gallery")({
 var Route$3 = createFileRoute("/newcastle")({ beforeLoad: () => {
 	throw redirect({ to: "/norwich" });
 } });
-var $$splitComponentImporter$2 = () => import("./norwich-BKBKKYhA.mjs");
+var $$splitComponentImporter$2 = () => import("./norwich-BYQSyddK.mjs");
 var Route$2 = createFileRoute("/norwich")({
 	head: () => metadata("Our Wedding in Norwich", "Join Dayyan and Sevgi for their wedding reception at Dunston Hall in Norwich on Sunday 21 March 2027."),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")

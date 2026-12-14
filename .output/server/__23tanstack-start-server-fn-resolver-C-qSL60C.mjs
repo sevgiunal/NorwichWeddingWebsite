@@ -1,8 +1,8 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/__23tanstack-start-server-fn-resolver-CMxwqD1q.js
+//#region node_modules/.nitro/vite/services/ssr/assets/__23tanstack-start-server-fn-resolver-C-qSL60C.js
 var manifest = {
 	"b1636011dbc03cbb82ba8a710d65f8ef43ba29fd0deb0b3174f62146fb9905b8": {
 		functionName: "saveRsvp_createServerFn_handler",
-		importer: () => import("./_ssr/rsvp.functions-ChU4nCzh.mjs")
+		importer: () => import("./_ssr/rsvp.functions-TVbhVuN-.mjs")
 	},
 	"cdc09b8ece6a8a357af5df852fec7fa03c813b0599c939f62df74a01247ccd52": {
 		functionName: "createPhotoSubmissionUpload_createServerFn_handler",
@@ -14,7 +14,7 @@ var manifest = {
 	},
 	"e34e407991a0f7ed15bdca3c6153a511f5471b0ffc28793a13a1dab59c759a6d": {
 		functionName: "readRsvp_createServerFn_handler",
-		importer: () => import("./_ssr/rsvp.functions-ChU4nCzh.mjs")
+		importer: () => import("./_ssr/rsvp.functions-TVbhVuN-.mjs")
 	}
 };
 async function getServerFnById(id, access) {

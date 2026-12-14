@@ -1,8 +1,8 @@
 import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
 import { p as ArrowUpRight } from "../_libs/lucide-react.mjs";
 import { n as Ornament, t as Button } from "./Shell-DnhyF2nl.mjs";
-import { t as events } from "./wedding-BC9II2gb.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/Celebrations-dubZ0UgT.js
+import { t as events } from "./wedding-PqIDReQs.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/Celebrations-BCLen2OC.js
 var import_jsx_runtime = require_jsx_runtime();
 var eventImages = { norwich: "/assets/walima-table-DM5OcBfX.jpg" };
 function CelebrationCards() {
@@ -25,6 +25,10 @@ function CelebrationCards() {
 			className: "wedding-info",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: event.description }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "invitation-families",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: event.groomFamily }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: event.brideFamily })]
+				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "information-grid wedding-facts",
 					children: [
@@ -33,6 +37,14 @@ function CelebrationCards() {
 						["Venue", event.venue],
 						["Address", event.address]
 					].map(([label, detail]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: label }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: detail })] }, label))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "invitation-blessing",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: event.blessing }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: event.closingPrayer })]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rsvp-family-list",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: "Kindly RSVP" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { children: event.rsvpFamilies.map((name) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: name }, name)) })]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "wedding-actions",
@@ -85,6 +97,14 @@ function EventPage() {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ornament, {}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: "With love, Dayyan & Sevgi" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: event.description }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "invitation-families",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: event.groomFamily }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: event.brideFamily })]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "invitation-blessing",
+					children: event.blessing
+				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 					asChild: true,
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
@@ -110,6 +130,10 @@ function EventPage() {
 						["Venue", event.venue],
 						["Address", event.address]
 					].map(([label, detail]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: label }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: detail })] }, label))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "invitation-blessing invitation-closing-prayer",
+					children: event.closingPrayer
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 					asChild: true,

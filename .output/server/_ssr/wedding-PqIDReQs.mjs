@@ -1,10 +1,22 @@
 import { a as objectType, i as numberType, n as enumType, o as stringType, t as arrayType } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/wedding-BC9II2gb.js
+//#region node_modules/.nitro/vite/services/ssr/assets/wedding-PqIDReQs.js
 var events = { norwich: {
 	city: "Norwich",
 	date: "Sunday, 21 March 2027",
 	target: "2027-03-21T14:00:00+00:00",
 	title: "Wedding Reception",
+	description: "With the blessings of Allah, we are delighted to invite you to the Walima of Dayyan Mirza and Sevgi Unal.",
+	groomFamily: "Dayyan Mirza · Son of Dr Tajammal Mustafa Mirza and Dr Romana Tajammal",
+	brideFamily: "Sevgi Unal · Daughter of Mr Ilhami Unal and Mrs. Nezahat Unal",
+	blessing: "May Allah bless you both, shower His blessings upon you, and unite you both in goodness.",
+	closingPrayer: "May Allah accept this marriage, fill your lives with Barakah, grant you a happy and peaceful life together, and make you among the righteous. Ameen.",
+	rsvpFamilies: [
+		"Rayyan Mirza",
+		"Farrah Javaid",
+		"Raja Khurram Shahzad",
+		"Fahmida Anwar",
+		"Mohammad Arif Rana and Elizabeth"
+	],
 	location: "Dunston Hall · Norwich, Norfolk",
 	venue: "Dunston Hall",
 	address: "Ipswich Road, Norwich, Norfolk",

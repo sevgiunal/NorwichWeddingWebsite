@@ -1,34 +1,18 @@
 import { n as __toESM } from "../_runtime.mjs";
+import { n as createSecureToken } from "./utils-DsaEHdR4.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
-import { b as useRouter, zt as isRedirect } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
-import { c as Heart, d as Check, p as ArrowRight, u as Copy } from "../_libs/lucide-react.mjs";
-import { i as createSecureToken, n as Ornament, r as Shell, t as Button } from "./Shell-nAEtlWDy.mjs";
-import { a as stringType, i as objectType } from "../_libs/zod.mjs";
-import { i as rsvpSchema } from "./wedding-B7JlcXyw.mjs";
-import { t as CelebrationCards } from "./Celebrations-CmehZxBX.mjs";
-import { t as Countdowns } from "./Countdown-DdqaOxxo.mjs";
-import { t as getServerFnById } from "../__23tanstack-start-server-fn-resolver-sF4eGjvz.mjs";
-import { a as TSS_SERVER_FUNCTION, l as createServerFn } from "./createServerFn-DDDJMFWM.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-d1RoFeDu.js
+import { c as Heart, d as Check, m as ArrowRight, u as Copy } from "../_libs/lucide-react.mjs";
+import { n as Ornament, r as Shell, t as Button } from "./Shell-DnhyF2nl.mjs";
+import { a as objectType, o as stringType } from "../_libs/zod.mjs";
+import { i as rsvpSchema } from "./wedding-PqIDReQs.mjs";
+import { t as CelebrationCards } from "./Celebrations-BCLen2OC.mjs";
+import { t as Countdowns } from "./Countdown-Dhuh51UA.mjs";
+import { l as createServerFn } from "./createServerFn-DDDJMFWM.mjs";
+import { n as useServerFn, t as createSsrRpc } from "./createSsrRpc-CDNPn5D_.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-CsQlfvWp.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-function useServerFn(serverFn) {
-	const router = useRouter();
-	return import_react.useCallback(async (...args) => {
-		try {
-			const res = await serverFn(...args);
-			if (isRedirect(res)) throw res;
-			return res;
-		} catch (err) {
-			if (isRedirect(err)) {
-				err.options._fromLocation = router.stores.location.get();
-				return router.navigate(router.resolveRedirect(err).options);
-			}
-			throw err;
-		}
-	}, [router, serverFn]);
-}
 var embroidered_lace_default = "/assets/embroidered-lace-CZ03bscF.jpg";
 function Invitation({ onOpened }) {
 	const [opening, setOpening] = (0, import_react.useState)(false);
@@ -75,9 +59,9 @@ function Invitation({ onOpened }) {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 					className: "seal-initials",
 					children: [
-						"S ",
+						"D ",
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", { children: "&" }),
-						" D"
+						" S"
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -89,18 +73,6 @@ function Invitation({ onOpened }) {
 		})]
 	});
 }
-var createSsrRpc = (functionId) => {
-	const url = "/_serverFn/" + functionId;
-	const serverFnMeta = { id: functionId };
-	const fn = async (...args) => {
-		return (await getServerFnById(functionId, { origin: "server" }))(...args);
-	};
-	return Object.assign(fn, {
-		url,
-		serverFnMeta,
-		[TSS_SERVER_FUNCTION]: true
-	});
-};
 var saveRsvp = createServerFn({ method: "POST" }).inputValidator((v) => rsvpSchema.parse(v)).handler(createSsrRpc("b1636011dbc03cbb82ba8a710d65f8ef43ba29fd0deb0b3174f62146fb9905b8"));
 var readRsvp = createServerFn({ method: "POST" }).inputValidator((v) => objectType({ token: stringType().min(32).max(100) }).parse(v)).handler(createSsrRpc("e34e407991a0f7ed15bdca3c6153a511f5471b0ffc28793a13a1dab59c759a6d"));
 function RsvpForm() {
@@ -154,7 +126,7 @@ function RsvpForm() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: ["Your response has been received.", attendance !== "declined" && " We cannot wait to celebrate with you."] }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "script-signature",
-				children: "Sevgi & Dayyan"
+				children: "Dayyan & Sevgi"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "update-code",
@@ -298,7 +270,7 @@ function RsvpForm() {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "fine-print",
-						children: "Your response is shared privately with Sevgi & Dayyan."
+						children: "Your response is shared privately with Dayyan & Sevgi."
 					})
 				]
 			}, String(defaults["full_name"] || "new")),
@@ -317,30 +289,9 @@ function Index() {
 		inert: !opened,
 		"aria-hidden": !opened,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Shell, { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 				className: "welcome",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "tulip-spray",
-					"aria-hidden": "true",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-						viewBox: "0 0 240 250",
-						role: "presentation",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-								className: "tulip-stem",
-								d: "M118 244c-7-72-28-117-67-159m73 159c-2-82 2-140 25-196m-24 196c13-65 47-106 86-137M93 190c-20-31-38-40-59-38m88 22c23-27 43-33 66-30"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-								className: "tulip-leaf",
-								d: "M91 190c-31-28-49-26-57-38 26-3 48 8 57 38Zm22 18c-7-42-1-62 14-76 8 31 1 56-14 76Zm30 3c18-36 39-48 58-50-14 29-32 44-58 50Z"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-								className: "tulip-bloom",
-								d: "M43 86c-9-13-7-30 2-42 9 8 13 18 12 31 2-24 13-39 26-46 7 19 2 38-14 54 18-15 34-18 48-12-8 23-28 35-55 33-16-1-25-7-19-18Zm92-42c-8-15-2-31 8-42 8 10 10 22 6 35 7-24 21-36 35-40 3 20-6 39-25 51 21-11 37-10 49-1-12 21-34 29-60 21-15-5-22-13-13-24Zm47 89c-4-16 5-31 17-40 5 12 5 24-3 36 13-21 29-30 44-30-2 20-15 36-36 44 23-7 38-2 48 9-17 18-40 21-63 7-13-8-18-18-7-26Z"
-							})
-						]
-					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "welcome-content",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -348,18 +299,13 @@ function Index() {
 							children: "TOGETHER WITH OUR FAMILIES"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", { children: [
-							"Sevgi ",
+							"Dayyan ",
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "&" }),
-							" Dayyan"
+							" Sevgi"
 						] }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ornament, {}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "welcome-subtitle",
-							children: "Together for a day filled with love and joy."
-						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "welcome-introduction",
-							children: "We invite you to celebrate our wedding with us in Norwich. It would mean so much to share this special day with you."
+							children: "invite you to join us for our wedding reception/ walima in Norwich. It would mean so much to share this special day with you."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "welcome-dates",
@@ -385,7 +331,7 @@ function Index() {
 							})
 						})
 					]
-				})]
+				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CelebrationCards, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RsvpForm, {}),

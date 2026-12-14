@@ -1,13 +1,12 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Invitation } from "@/components/wedding/Invitation";
-import { Shell, Ornament } from "@/components/wedding/Shell";
+import { Shell } from "@/components/wedding/Shell";
 import { CelebrationCards } from "@/components/wedding/Celebrations";
 import { Countdowns } from "@/components/wedding/Countdown";
 import { RsvpForm } from "@/components/wedding/RsvpForm";
-import { metadata } from "@/lib/wedding";
+import { events, metadata } from "@/lib/wedding";
+import dunstonHall from "@/assets/dunstonhall.jpg";
 export const Route = createFileRoute("/")({
   head: () =>
     metadata(
@@ -17,43 +16,47 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 function Index() {
-  const [opened, setOpened] = useState(false);
-  const onOpened = useCallback(() => setOpened(true), []);
+  const event = events.norwich;
   return (
-    <>
-      {!opened && <Invitation onOpened={onOpened} />}
-      <div inert={!opened} aria-hidden={!opened}>
-        <Shell>
-          <section className="welcome">
-            <div className="welcome-content">
-              <p className="eyebrow">TOGETHER WITH OUR FAMILIES</p>
-              <h1>
-                Dayyan <span>&</span> Sevgi
-              </h1>
-              <p className="welcome-introduction">
-                invite you to join us for our wedding reception/ walima in
-                Norwich. It would mean so much to share this special day with you.
-              </p>
-              <div className="welcome-dates">
-                <span>SUNDAY · 21 MARCH 2027 · NORWICH</span>
-              </div>
-              <div className="welcome-actions">
-                <Button asChild variant="outline">
-                  <a href="#wedding-details">Wedding details</a>
-                </Button>
-              </div>
-              <Button asChild variant="link">
-                <a href="#rsvp">
-                  Kindly RSVP <Heart size={14} />
-                </a>
-              </Button>
-            </div>
-          </section>
-          <CelebrationCards />
-          <RsvpForm />
-          <Countdowns />
-        </Shell>
-      </div>
-    </>
+    <Shell>
+      <section
+        className="welcome editorial-hero"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgb(24 37 29 / 72%), rgb(24 37 29 / 42%)), url(${dunstonHall})`,
+        }}
+      >
+        <div className="welcome-content">
+          <p className="eyebrow">TOGETHER WITH THEIR FAMILIES</p>
+          <p className="hero-family-names">
+            {event.groomFamily}
+            <br />
+            {event.brideFamily}
+          </p>
+          <p className="hero-invitation">invite you to celebrate the Walima of</p>
+          <h1>
+            Dayyan <span>&amp;</span> Sevgi
+          </h1>
+          <div className="hero-rule" />
+          <p className="welcome-introduction">A day of love, family and blessings at Dunston Hall.</p>
+          <div className="welcome-actions">
+            <Button asChild variant="outline">
+              <a href="#wedding-details">Explore the day</a>
+            </Button>
+            <Button asChild>
+              <a href="#rsvp">
+                Kindly RSVP <Heart size={14} />
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+      <section className="date-band" aria-label="Wedding date and location">
+        <p>{event.date}</p>
+        <span>DUNSTON HALL · NORWICH</span>
+      </section>
+      <CelebrationCards />
+      <RsvpForm />
+      <Countdowns />
+    </Shell>
   );
 }
