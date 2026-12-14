@@ -7,6 +7,21 @@ import { Ornament } from "./Shell";
 
 export const eventImages = { norwich: dunstonHall };
 
+function ArabicInvitationText({ event }: { event: (typeof events)["norwich"] }) {
+  return (
+    <>
+      <div className="arabic-passage">
+        <p className="arabic-script" lang="ar" dir="rtl">{event.arabicVerse}</p>
+        <p className="verse-translation">{event.verseTranslation}</p>
+      </div>
+      <div className="arabic-blessing">
+        <p className="arabic-script" lang="ar" dir="rtl">{event.arabicBlessing}</p>
+        <p className="invitation-blessing">{event.blessing}</p>
+      </div>
+    </>
+  );
+}
+
 export function CelebrationCards() {
   const event = events.norwich;
   return (
@@ -16,10 +31,8 @@ export function CelebrationCards() {
           <img src={horse} alt="A horse in the grounds of a country estate" width="736" height="952" />
         </div>
         <div className="editorial-copy">
-          <p className="eyebrow">DAYYAN &amp; SEVGI</p>
-          <h2>The celebration</h2>
+          <ArabicInvitationText event={event} />
           <p>{event.description}</p>
-          <p className="invitation-blessing">{event.blessing}</p>
           <p className="editorial-prayer">{event.closingPrayer}</p>
         </div>
       </div>
@@ -66,8 +79,8 @@ export function EventPage() {
       <section className="event-story">
         <Ornament />
         <h2>With love, Dayyan &amp; Sevgi</h2>
+        <ArabicInvitationText event={event} />
         <p>{event.description}</p>
-        <p className="invitation-blessing">{event.blessing}</p>
         <Button asChild><a href="/#rsvp">Kindly RSVP <ArrowUpRight /></a></Button>
       </section>
       <section className="information-section">

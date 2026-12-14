@@ -7,6 +7,12 @@ export const events = {
     title: "Wedding Reception",
     description:
       "With the blessings of Allah, we are delighted to invite you to the Walima of Dayyan Mirza and Sevgi Unal.",
+    arabicVerse:
+      "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً",
+    verseTranslation:
+      "And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them; and He placed between you affection and mercy. (Surah Ar-Rum 30:21)",
+    arabicBlessing:
+      "بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
     groomFamily: "Dayyan Mirza · Son of Dr Tajammal Mustafa Mirza and Dr Romana Tajammal",
     brideFamily: "Sevgi Unal · Daughter of Mr Ilhami Unal and Mrs. Nezahat Unal",
     blessing:

@@ -503,6 +503,28 @@ a:focus-visible {
   font-size: 11px !important;
   line-height: 1.9;
 }
+.arabic-passage,
+.arabic-blessing {
+  margin: 22px 0;
+}
+.arabic-script {
+  margin: 0 auto 10px;
+  color: var(--primary);
+  font-family: "Amiri", "Noto Naskh Arabic", serif;
+  font-size: 25px;
+  line-height: 2;
+}
+.verse-translation {
+  color: var(--secondary);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.6;
+}
+.arabic-blessing .invitation-blessing {
+  margin: 0;
+  font-size: 16px;
+}
 .venue-feature {
   grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
   margin-bottom: 65px;

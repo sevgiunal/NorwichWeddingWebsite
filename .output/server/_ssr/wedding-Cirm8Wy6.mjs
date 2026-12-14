@@ -1,11 +1,14 @@
 import { a as objectType, i as numberType, n as enumType, o as stringType, t as arrayType } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/wedding-PqIDReQs.js
+//#region node_modules/.nitro/vite/services/ssr/assets/wedding-Cirm8Wy6.js
 var events = { norwich: {
 	city: "Norwich",
 	date: "Sunday, 21 March 2027",
 	target: "2027-03-21T14:00:00+00:00",
 	title: "Wedding Reception",
 	description: "With the blessings of Allah, we are delighted to invite you to the Walima of Dayyan Mirza and Sevgi Unal.",
+	arabicVerse: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً",
+	verseTranslation: "And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them; and He placed between you affection and mercy. (Surah Ar-Rum 30:21)",
+	arabicBlessing: "بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
 	groomFamily: "Dayyan Mirza · Son of Dr Tajammal Mustafa Mirza and Dr Romana Tajammal",
 	brideFamily: "Sevgi Unal · Daughter of Mr Ilhami Unal and Mrs. Nezahat Unal",
 	blessing: "May Allah bless you both, shower His blessings upon you, and unite you both in goodness.",
