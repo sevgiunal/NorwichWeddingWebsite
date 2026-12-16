@@ -21,7 +21,7 @@ export const events = {
       "May Allah accept this marriage, fill your lives with Barakah, grant you a happy and peaceful life together, and make you among the righteous. Ameen.",
     rsvpFamilies: [
       "Rayyan Mirza",
-      "Farrah Javaid",
+      "Dr. Farrah Javaid",
       "Raja Khurram Shahzad",
       "Fahmida Anwar",
       "Mohammad Arif Rana and Elizabeth",
