@@ -1,0 +1,1 @@
+import{o as e}from"./index-Cw8XNRbv.js";import{n as t}from"./Shell-CyLVKcnw.js";import{n}from"./Celebrations-BvOx568d.js";var r=e();function i(){return(0,r.jsx)(t,{children:(0,r.jsx)(n,{})})}export{i as component};

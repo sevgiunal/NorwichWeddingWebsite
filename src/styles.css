@@ -585,6 +585,27 @@ a:focus-visible {
   gap: 32px;
   background: var(--muted);
 }
+.gift-feature {
+  margin-top: -24px;
+  background: transparent;
+  border-top: 1px solid var(--border);
+}
+.gift-copy h2 {
+  margin-bottom: 12px;
+  font-size: 42px;
+}
+.gift-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 190px;
+}
+.gift-illustration img {
+  display: block;
+  width: min(100%, 300px);
+  max-height: 230px;
+  object-fit: contain;
+}
 .parking-copy h2 {
   margin-bottom: 12px;
   font-size: 42px;
@@ -1377,6 +1398,17 @@ td select {
   .parking-feature {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+  .gift-feature {
+    margin-top: -30px;
+    gap: 4px;
+    padding-top: 28px;
+  }
+  .gift-illustration {
+    min-height: 150px;
+  }
+  .gift-illustration img {
+    max-height: 190px;
   }
   .parking-illustration img {
     height: 220px;

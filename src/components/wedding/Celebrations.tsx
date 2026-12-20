@@ -6,6 +6,7 @@ import walimaTable from "@/assets/walima-table.jpg";
 import horse from "@/assets/horse.jpg";
 import dresscode from "@/assets/dresscode.png";
 import parking from "@/assets/parking.jpg";
+import weddingGift from "@/assets/weddinggift.jpg";
 import { Ornament } from "./Shell";
 
 export const eventImages = { norwich: walimaTable };
@@ -55,6 +56,21 @@ function DressCodeDetails() {
   );
 }
 
+function GiftDetails() {
+  return (
+    <section className="parking-feature gift-feature" aria-labelledby="gifts-heading">
+      <div className="parking-copy gift-copy">
+        <p className="eyebrow">A LITTLE NOTE</p>
+        <h2 id="gifts-heading">Gifts</h2>
+        <p>Your presence is the best gift. We kindly ask that you don’t bring boxed gifts. Thank you for understanding.</p>
+      </div>
+      <div className="gift-illustration">
+        <img src={weddingGift} alt="A wedding gift illustration" />
+      </div>
+    </section>
+  );
+}
+
 export function CelebrationCards() {
   const event = events.norwich;
   return (
@@ -91,6 +107,7 @@ export function CelebrationCards() {
         </div>
       </div>
       <ParkingDetails event={event} />
+      <GiftDetails />
       <DressCodeDetails />
     </section>
   );
@@ -127,6 +144,7 @@ export function EventPage() {
         <Button asChild variant="outline"><a href="https://www.dunstonhallhotel.co.uk/" target="_blank" rel="noreferrer">Visit Dunston Hall <ArrowUpRight /></a></Button>
       </section>
       <ParkingDetails event={event} />
+      <GiftDetails />
       <DressCodeDetails />
     </>
   );
