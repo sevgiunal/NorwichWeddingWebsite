@@ -62,7 +62,7 @@ function GiftDetails() {
       <div className="parking-copy gift-copy">
         <p className="eyebrow">A LITTLE NOTE</p>
         <h2 id="gifts-heading">Gifts</h2>
-        <p>Your presence is the best gift. We kindly ask that you don’t bring boxed gifts. Thank you for understanding.</p>
+        <p>Your presence is the greatest gift of all. If you do wish to bring a gift, we kindly ask for no boxed presents. Thank you for understanding.</p>
       </div>
       <div className="gift-illustration">
         <img src={weddingGift} alt="A wedding gift illustration" />

@@ -182,7 +182,7 @@ function CelebrationCards() {
 						id: "gifts-heading",
 						children: "Gifts"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Your presence is the best gift. We kindly ask that you don’t bring boxed gifts. Thank you for understanding." })
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Your presence is the greatest gift of all. If you do wish to bring a gift, we kindly ask for no boxed presents. Thank you for understanding." })
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParkingDetails, { event }),
@@ -273,7 +273,7 @@ function EventPage() {
 					id: "gifts-heading",
 					children: "Gifts"
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Your presence is the best gift. We kindly ask that you don’t bring boxed gifts. Thank you for understanding." })
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Your presence is the greatest gift of all. If you do wish to bring a gift, we kindly ask for no boxed presents. Thank you for understanding." })
 			]
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParkingDetails, { event }),
